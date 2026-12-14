@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b16" />
+  <title>SEEFLIX — Movie Catalog</title>
+  <link rel="icon" type="image/webp" href="/assets/seeflix-icon.webp" />
+  <link rel="preconnect" href="https://image.tmdb.org" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Seeflix beranda"><span class="brand-mark" aria-hidden="true"><img src="/assets/seeflix-logo.webp" alt="" /></span><span>seeflix</span></a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <button class="nav-link active" id="homeNav">New Movie</button>
+      <button class="nav-link" id="genreNav">Genre</button>
+      <button class="nav-link" id="countryNav">Country</button>
+      <button class="nav-link" id="popularNav">Movie</button>
+      <button class="nav-link" id="tvNav" title="Katalog ini berfokus pada film">TV Series</button>
+    </nav>
+    <form class="search-box" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Cari film..." autocomplete="off" aria-label="Cari film" />
+      <button type="button" id="clearSearch" class="clear-search" aria-label="Hapus pencarian" hidden>×</button>
+      <button type="submit" class="search-submit" aria-label="Cari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+    </form>
+  </header>
+
+  <main id="homeView">
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="eyebrow"><span class="live-dot"></span><span id="heroEyebrow">NEW & TRENDING</span></span>
+        <h1 id="heroTitle">Menjelajahi dunia<br />film dimulai di sini.</h1>
+        <div class="hero-meta" id="heroMeta"><span class="meta-rating">★ --</span><span>TMDb</span></div>
+        <p class="hero-overview" id="heroOverview">Sedang mengambil pilihan film terbaru untuk Anda...</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="trailerBtn" disabled><span class="play-icon">▶</span> Watch Trailer</button>
+          <button class="glass-btn" id="detailBtn" disabled>Lihat Detail <span>↗</span></button>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button id="prevMovie" aria-label="Film sebelumnya">‹</button>
+        <button id="nextMovie" aria-label="Film berikutnya">›</button>
+      </div>
+      <div class="hero-bottom-fade"></div>
+      <div class="poster-rail-wrap">
+        <div class="poster-rail" id="movieGrid" aria-label="Daftar film"></div>
+      </div>
+    </section>
+
+    <section class="explore-section" id="exploreSection" aria-label="Jelajahi katalog">
+      <section class="explore-block" id="genresBlock">
+        <div class="explore-heading"><div><span class="eyebrow">TEMUKAN CERITA FAVORITMU</span><h2>In Genres</h2></div><span class="section-note">Jelajahi berdasarkan genre</span></div>
+        <div class="filter-chips" id="genreChips"><span class="chip-skeleton">Memuat genre...</span></div>
+        <div class="explore-rail" id="genreRail" aria-label="Film pilihan berdasarkan genre"></div>
+      </section>
+
+      <section class="explore-block" id="countriesBlock">
+        <div class="explore-heading"><div><span class="eyebrow">FILM DARI BERBAGAI BELAHAN DUNIA</span><h2>In Country</h2></div><span class="section-note">Pilih negara produksi</span></div>
+        <div class="filter-chips" id="countryChips"><span class="chip-skeleton">Memuat negara...</span></div>
+        <div class="explore-rail" id="countryRail" aria-label="Film pilihan berdasarkan negara"></div>
+      </section>
+
+      <section class="explore-block" id="moviesBlock">
+        <div class="explore-heading"><div><span class="eyebrow">PILIHAN FILM UNTUKMU</span><h2>In Movies</h2></div><button class="see-more" id="moreMoviesBtn">See More <span>↗</span></button></div>
+        <div class="explore-rail" id="moviesRail" aria-label="Film populer"></div>
+      </section>
+
+      <section class="explore-block" id="tvBlock">
+        <div class="explore-heading"><div><span class="eyebrow">SERIAL YANG LAYAK DITONTON</span><h2>In TV Series</h2></div><button class="see-more" id="moreTvBtn">See More <span>↗</span></button></div>
+        <div class="explore-rail" id="tvRail" aria-label="Serial televisi populer"></div>
+      </section>
+    </section>
+
+    <section class="catalog-section" id="catalogSection">
+      <div class="section-heading">
+        <div><span class="eyebrow" id="sectionEyebrow">PILIHAN UNTUKMU</span><h2 id="sectionTitle">Trending minggu ini</h2></div>
+        <span class="section-note" id="resultCount">Film pilihan dari TMDb</span>
+      </div>
+      <div id="statusArea" class="status-area" aria-live="polite"></div>
+      <div class="load-wrap"><button class="secondary-btn" id="loadMoreBtn" hidden>Muat lebih banyak <span>↓</span></button></div>
+    </section>
+  </main>
+
+  <main class="browse-view" id="browseView" hidden>
+    <button class="back-btn" id="browseBackBtn">Kembali ke beranda</button>
+    <section class="browse-header">
+      <span class="eyebrow" id="browseEyebrow">JELAJAHI KATALOG</span>
+      <h1 id="browseTitle">Jelajahi Genre</h1>
+      <p id="browseDescription">Pilih kategori untuk menemukan film favoritmu.</p>
+    </section>
+    <div class="browse-filters" id="browseFilters" aria-label="Filter kategori"></div>
+    <div class="browse-results-head"><h2 id="browseResultsTitle">Semua pilihan</h2><span id="browseResultCount">Memuat katalog...</span></div>
+    <div class="browse-grid" id="browseGrid" aria-live="polite"></div>
+    <div class="browse-load-wrap"><button class="secondary-btn" id="browseLoadMore" hidden>Muat lebih banyak ↓</button></div>
+  </main>
+
+  <main class="detail-view" id="detailView" hidden>
+    <button class="back-btn" id="backBtn">Kembali ke katalog</button>
+    <div id="detailContent"></div>
+  </main>
+
+  <div class="trailer-modal" id="trailerModal" hidden role="dialog" aria-modal="true" aria-label="Pemutar trailer">
+    <div class="trailer-dialog">
+      <div class="trailer-modal-head"><strong id="trailerModalTitle">Watch Trailer</strong><button type="button" id="closeTrailer" aria-label="Tutup trailer">×</button></div>
+      <div class="trailer-frame-wrap"><iframe id="trailerFrame" title="Trailer film" src="" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="trailer-fallback">Jika video tidak dapat diputar di sini, <a id="openTrailerYoutube" href="#" target="_blank" rel="noopener noreferrer">buka langsung di YouTube</a>.</p>
+    </div>
+  </div>
+  <footer class="footer"><span class="brand-mini">seeflix</span><span>Data film disediakan oleh TMDb.</span><span class="footer-credit">THIS PRODUCT USES THE TMDB API BUT IS NOT ENDORSED OR CERTIFIED BY TMDB.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
